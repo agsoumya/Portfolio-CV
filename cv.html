@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soumya Agnihotri - Curriculum Vitae</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #000;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .cv-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 297mm;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c3e50;
+        }
+
+        .header h1 {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .header .subtitle {
+            font-size: 12pt;
+            color: #34495e;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .contact-line {
+            font-size: 10pt;
+            color: #555;
+            margin: 3px 0;
+        }
+
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 13pt;
+            font-weight: bold;
+            color: #2c3e50;
+            background: #ecf0f1;
+            padding: 6px 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3498db;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        table.main-table {
+            border: 1px solid #ddd;
+        }
+
+        table.main-table td {
+            padding: 8px 10px;
+            vertical-align: top;
+            border: 1px solid #ddd;
+        }
+
+        table.main-table td:first-child {
+            width: 25%;
+            font-weight: 600;
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+
+        table.personal-data td:first-child {
+            width: 30%;
+        }
+
+        .date-cell {
+            font-style: italic;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .position-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+
+        .company-name {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .responsibilities {
+            margin-top: 5px;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .responsibilities li {
+            padding-left: 15px;
+            position: relative;
+            margin-bottom: 3px;
+            font-size: 10pt;
+            line-height: 1.4;
+        }
+
+        .responsibilities li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .skill-item {
+            background: #ecf0f1;
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 10pt;
+            border-left: 3px solid #3498db;
+            font-weight: 500;
+        }
+
+        .award-item {
+            margin-bottom: 8px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-left: 3px solid #e74c3c;
+            font-size: 10pt;
+        }
+
+        .award-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .projects-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .project-item {
+            background: #ecf0f1;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border-left: 3px solid #9b59b6;
+            font-weight: 500;
+            font-size: 10pt;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 14pt;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .cv-container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .print-btn {
+                display: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            table.main-table {
+                page-break-inside: avoid;
+            }
+        }
+
+        .publication-item {
+            padding: 8px;
+            background: #e8f4f8;
+            border-left: 3px solid #16a085;
+            margin-bottom: 8px;
+            font-size: 10pt;
+        }
+
+        .pub-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .compact-list {
+            columns: 2;
+            column-gap: 15px;
+            margin-top: 8px;
+        }
+
+        .compact-item {
+            padding: 5px 8px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            margin-bottom: 6px;
+            font-size: 10pt;
+            break-inside: avoid;
+            border-left: 2px solid #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>SOUMYA AGNIHOTRI</h1>
+            <div class="subtitle">Software Developer | Full Stack Engineer</div>
+            <div class="contact-line">Email: agsoumya4@gmail.com | Phone: +91 6390325141</div>
+            <div class="contact-line">GitHub: github.com/agsoumya | LinkedIn: https://www.linkedin.com/in/soumya-agnihotri-b91560232/</div>
+            <div class="contact-line">Address: Narendra Nagar, Unnao, Uttar Pradesh, India</div>
+        </div>
+
+        <!-- Personal Data -->
+        <div class="section">
+            <div class="section-title">Personal Data</div>
+            <table class="main-table personal-data">
+                <tr>
+                    <td>Full Name</td>
+                    <td>Soumya Agnihotri</td>
+                </tr>
+                <tr>
+                    <td>Current Education</td>
+                    <td><strong>M.Tech in Computer Science Engineering</strong> <br>
+                    Chatrapati Sahuji Maharaj University, Kanpur (2025-2027)</td>
+                </tr>
+                <tr>
+                    <td>Highest Education</td>
+                    <td><strong>B.Tech in Computer Science Engineering</strong> (CGPA: 7.95)<br>
+                    Dr. Virendra Swaroop Memorial Trust Group of Institutions (2021-2025)</td>
+                </tr>
+                <tr>
+                    <td>Specialization</td>
+                    <td>Full Stack Development, Backend Engineering, Web Development, Database Management</td>
+                </tr>
+                <tr>
+                    <td>Languages</td>
+                    <td>Hindi (Native), English (Fluent)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Professional Experience -->
+        <div class="section">
+            <div class="section-title">Professional & Research Experience</div>
+            
+            <table class="main-table">
+                <tr>
+                    <td class="date-cell">Mar 2025 –<br>Jun 2025</td>
+                    <td>
+                        <div class="position-title">SDE Intern - Laravel</div>
+                        <div class="company-name">Inventics Software Pvt Ltd</div>
+                        <ul class="responsibilities">
+                            <li>Developed scalable web applications using Laravel, achieving 40% performance increase</li>
+                            <li>Integrated RESTful APIs enhancing data accuracy by 30%</li>
+                            <li>Implemented authentication and RBAC, improving security by 100%</li>
+                            <li>Optimized database queries reducing page load time by 25%</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="date-cell">Jul 2024 –<br>Aug 2024</td>
+                    <td>
+                        <div class="position-title">Full Stack Java Trainee</div>
+                        <div class="company-name">Softpro India</div>
+                        <ul class="responsibilities">
+                            <li>Built full-stack applications using Spring Boot, reducing API response time by 30%</li>
+                            <li>Designed responsive UIs improving mobile compatibility by 40%</li>
+                            <li>Implemented JWT-based authentication and RBAC</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="date-cell">Jul 2024 –<br>Aug 2024</td>
+                    <td>
+                        <div class="position-title">Database Intern</div>
+                        <div class="company-name">NCR</div>
+                        <ul class="responsibilities">
+                            <li>Wrote complex SQL queries, joins, and stored procedures for data reporting</li>
+                            <li>Assisted in legacy data migration ensuring 100% data integrity</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="date-cell">Nov 2023 –<br>Feb 2024</td>
+                    <td>
+                        <div class="position-title">Python Intern</div>
+                        <div class="company-name">IIT Kanpur</div>
+                        <ul class="responsibilities">
+                            <li>Integrated APIs improving engagement insights by 35%</li>
+                            <li>Developed automation scripts improving efficiency by 30%</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+            <div class="section-title">Key Projects</div>
+            <div class="projects-list">
+                <div class="project-item">Secure Payroll Management API (Laravel)</div>
+                <div class="project-item">NOU E-GYAN Portal (Spring Boot)</div>
+                <div class="project-item">VSGOI Portal (Spring Boot)</div>
+                <div class="project-item">QR Code Generator (Python)</div>
+            </div>
+        </div>
+
+        <!-- Awards -->
+        <div class="section">
+            <div class="section-title">Awards, Prizes & Scholarships</div>
+            <div class="award-item">
+                <span class="award-title">Academic Excellence Award:</span> Secured 2nd Rank at School Level for Outstanding Academic Performance
+            </div>
+            <div class="award-item">
+                <span class="award-title">VSGOI Khelo Table Tennis Tournament:</span> 1st Place Winner
+            </div>
+            <div class="award-item">
+                <span class="award-title">VSGOI Khelo Kho-Kho Tournament:</span> 2nd Place Winner
+            </div>
+            <div class="award-item">
+                <span class="award-title">School Craft Tournament:</span> 1st Place Winner
+            </div>
+            <div class="award-item">
+                <span class="award-title">Miss Photogenic - NOVETA FIESTA:</span> Recognized for outstanding stage presence
+            </div>
+        </div>
+
+        <!-- Computing Skills -->
+        <div class="section">
+            <div class="section-title">Computing & Technical Skills</div>
+            <div class="skills-grid">
+                <div class="skill-item">Laravel/PHP</div>
+                <div class="skill-item">Spring Boot</div>
+                <div class="skill-item">MySQL</div>
+                <div class="skill-item">Python</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">RESTful APIs</div>
+                <div class="skill-item">JPA/Hibernate</div>
+                <div class="skill-item">Git/GitHub</div>
+                <div class="skill-item">Data Structures</div>
+                <div class="skill-item">Web Security</div>
+                <div class="skill-item">Tableau</div>
+                <div class="skill-item">HTML/CSS/JS</div>
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="section">
+            <div class="section-title">Certifications & Training</div>
+            <div class="compact-list">
+                <div class="compact-item">Full Stack with Java - Softpro India</div>
+                <div class="compact-item">Python and AI</div>
+                <div class="compact-item">Deloitte Cyber Job Simulation</div>
+                <div class="compact-item">Data Analyst by oneroadmap</div>
+                <div class="compact-item">Deloitte Technology Simulation</div>
+                <div class="compact-item">Frontend Development</div>
+                <div class="compact-item">Deloitte Data Analytics Simulation</div>
+                <div class="compact-item">Blockchain Technology - ATAL Academy</div>
+            </div>
+        </div>
+
+        <!-- Publication -->
+        <div class="section">
+            <div class="section-title">Publications</div>
+            <div class="publication-item">
+                <span class="pub-title">Secure Payroll Management API using Laravel</span><br>
+                Soumya Agnihotri | Zenodo | November 11, 2025
+            </div>
+             <div class="publication-item">
+                <span class="pub-title">Machine Learning-Based Stress Level Prediction Using Social Media Text Data</span><br>
+                Soumya Agnihotri | Zenodo | November 17, 2025
+            </div>
+        </div>
+
+        
+
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Download PDF</button>
+
+    <script>
+        // Automatically adjust for print
+        window.addEventListener('beforeprint', () => {
+            document.body.style.background = 'white';
+        });
+
+        // Add smooth animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'all 0.5s ease';
+                
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
